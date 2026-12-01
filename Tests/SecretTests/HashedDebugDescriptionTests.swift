@@ -10,42 +10,42 @@ import Secret
 import XCTest
 
 final class HashedDebugDescriptionTests: XCTestCase {
-    func testSinglePropertyStruct() throws {
+    func testSinglePropertyStruct() {
         let value = Hashed(SinglePropertyStruct())
         XCTAssertEqual(value.debugDescription, "SinglePropertyStruct: \(value.wrappedValue.hashValue.description)")
     }
 
-    func testMultiPropertyStruct() throws {
+    func testMultiPropertyStruct() {
         let value = Hashed(MultiPropertyStruct())
         XCTAssertEqual(value.debugDescription, "MultiPropertyStruct: \(value.wrappedValue.hashValue.description)")
     }
 
-    func testSinglePropertyClass() throws {
+    func testSinglePropertyClass() {
         let value = Hashed(SinglePropertyClass())
         XCTAssertEqual(value.debugDescription, "SinglePropertyClass: \(value.wrappedValue.hashValue.description)")
     }
 
-    func testSinglePropertySubClass() throws {
+    func testSinglePropertySubClass() {
         let value = Hashed(SinglePropertySubClass())
         XCTAssertEqual(value.debugDescription, "SinglePropertySubClass: \(value.wrappedValue.hashValue.description)")
     }
 
-    func testSinglePropertyFinalClass() throws {
+    func testSinglePropertyFinalClass() {
         let value = Hashed(SinglePropertyFinalClass())
         XCTAssertEqual(value.debugDescription, "SinglePropertyFinalClass: \(value.wrappedValue.hashValue.description)")
     }
 
-    func testSingleCaseEnum() throws {
+    func testSingleCaseEnum() {
         let value = Hashed(SingleCaseEnum.secret)
         XCTAssertEqual(value.debugDescription, "SingleCaseEnum: \(value.wrappedValue.hashValue.description)")
     }
 
-    func testMultiCaseEnum() throws {
+    func testMultiCaseEnum() {
         let value = Hashed(MultiCaseEnum.secretA)
         XCTAssertEqual(value.debugDescription, "MultiCaseEnum: \(value.wrappedValue.hashValue.description)")
     }
 
-    func testSingleCaseAssociatedValueEnum() throws {
+    func testSingleCaseAssociatedValueEnum() {
         let value = Hashed(SingleCaseAssociatedValueEnum.secret("SECRET_VALUE"))
         XCTAssertEqual(
             value.debugDescription,
@@ -53,7 +53,7 @@ final class HashedDebugDescriptionTests: XCTestCase {
         )
     }
 
-    func testMultiCaseAssociatedValueEnum() throws {
+    func testMultiCaseAssociatedValueEnum() {
         let value = Hashed(MultiCaseAssociatedValueEnum.secretA("SECRET_VALUE"))
         XCTAssertEqual(
             value.debugDescription,
@@ -62,13 +62,13 @@ final class HashedDebugDescriptionTests: XCTestCase {
     }
 
     @available(iOS 13, tvOS 13, macOS 10.15, watchOS 6, *)
-    func testSinglePropertyActor() throws {
+    func testSinglePropertyActor() {
         let value = Hashed(SinglePropertyActor())
         XCTAssertEqual(value.debugDescription, "SinglePropertyActor: \(value.wrappedValue.hashValue.description)")
     }
 
     @available(iOS 13, tvOS 13, macOS 10.15, watchOS 6, *)
-    func testMultiPropertyActor() throws {
+    func testMultiPropertyActor() {
         let value = Hashed(MultiPropertyActor())
         XCTAssertEqual(value.debugDescription, "MultiPropertyActor: \(value.wrappedValue.hashValue.description)")
     }

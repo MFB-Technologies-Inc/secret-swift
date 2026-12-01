@@ -12,7 +12,7 @@
 /// via ``Mirror``, string conversion via ``CustomStringConvertible``/``CustomDebugStringConvertible``,
 /// and by default when encoding with an ``Encoder``.
 @propertyWrapper
-public struct Hashed<T>: Hashable where T: Hashable {
+public struct Hashed<T: Hashable>: Hashable {
     /// The value that is being obscured with its hash value
     public var wrappedValue: T
     /// Enabled by default, when encoding, replace the ``wrappedValue`` with its hash.
@@ -36,14 +36,13 @@ public struct Hashed<T>: Hashable where T: Hashable {
 
 extension Hashed: CustomReflectable {
     public var customMirror: Mirror {
-        let mirror = Mirror(
+        Mirror(
             wrappedValue,
             children: Mirror.Children([(
                 label: "hashValue",
                 value: wrappedValue.hashValue
             )])
         )
-        return mirror
     }
 }
 
@@ -104,7 +103,9 @@ extension Hashed: Decodable where T: Decodable {
 extension Hashed: Identifiable where T: Identifiable {
     /// ``Hashed`` is meant to be as transparent as possible so it will automatically
     /// passthrough ``wrappedValue``s ``Identifiable`` conformance.
-    public var id: T.ID { wrappedValue.id }
+    public var id: T.ID {
+        wrappedValue.id
+    }
 }
 
 extension Hashed: ExpressibleByUnicodeScalarLiteral where T: ExpressibleByUnicodeScalarLiteral {

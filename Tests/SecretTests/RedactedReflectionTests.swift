@@ -10,7 +10,7 @@ import Secret
 import XCTest
 
 final class RedactedReflectionTests: XCTestCase {
-    func testSinglePropertyStruct() throws {
+    func testSinglePropertyStruct() {
         let value = Redacted(SinglePropertyStruct())
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -27,7 +27,7 @@ final class RedactedReflectionTests: XCTestCase {
         }
     }
 
-    func testMultiPropertyStruct() throws {
+    func testMultiPropertyStruct() {
         let value = Redacted(MultiPropertyStruct())
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -44,7 +44,7 @@ final class RedactedReflectionTests: XCTestCase {
         }
     }
 
-    func testSinglePropertyClass() throws {
+    func testSinglePropertyClass() {
         let value = Redacted(SinglePropertyClass())
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -61,7 +61,7 @@ final class RedactedReflectionTests: XCTestCase {
         }
     }
 
-    func testSinglePropertySubClass() throws {
+    func testSinglePropertySubClass() {
         let value = Redacted(SinglePropertySubClass())
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -78,7 +78,7 @@ final class RedactedReflectionTests: XCTestCase {
         }
     }
 
-    func testSinglePropertyFinalClass() throws {
+    func testSinglePropertyFinalClass() {
         let value = Redacted(SinglePropertyFinalClass())
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -95,7 +95,7 @@ final class RedactedReflectionTests: XCTestCase {
         }
     }
 
-    func testSingleCaseEnum() throws {
+    func testSingleCaseEnum() {
         let value = Redacted(SingleCaseEnum.secret)
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -112,7 +112,7 @@ final class RedactedReflectionTests: XCTestCase {
         }
     }
 
-    func testMultiCaseEnum() throws {
+    func testMultiCaseEnum() {
         let value = Redacted(MultiCaseEnum.secretA)
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -129,7 +129,7 @@ final class RedactedReflectionTests: XCTestCase {
         }
     }
 
-    func testSingleCaseAssociatedValueEnum() throws {
+    func testSingleCaseAssociatedValueEnum() {
         let value = Redacted(SingleCaseAssociatedValueEnum.secret("SECRET_VALUE"))
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -146,7 +146,7 @@ final class RedactedReflectionTests: XCTestCase {
         }
     }
 
-    func testMultiCaseAssociatedValueEnum() throws {
+    func testMultiCaseAssociatedValueEnum() {
         let value = Redacted(MultiCaseAssociatedValueEnum.secretA("SECRET_VALUE"))
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -164,7 +164,7 @@ final class RedactedReflectionTests: XCTestCase {
     }
 
     @available(iOS 13, tvOS 13, macOS 10.15, watchOS 6, *)
-    func testSinglePropertyActor() throws {
+    func testSinglePropertyActor() {
         let value = Redacted(SinglePropertyActor())
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {
@@ -182,7 +182,7 @@ final class RedactedReflectionTests: XCTestCase {
     }
 
     @available(iOS 13, tvOS 13, macOS 10.15, watchOS 6, *)
-    func testMultiPropertyActor() throws {
+    func testMultiPropertyActor() {
         let value = Redacted(MultiPropertyActor())
         let mirror = Mirror(reflecting: value)
         if let displayStyle = mirror.displayStyle {

@@ -37,11 +37,10 @@ extension Redacted: CustomReflectable {
         let children = _mirror.children.map { child in
             (label: child.label, value: placeholder.description)
         }
-        let mirror = Mirror(
+        return Mirror(
             wrappedValue,
             children: Mirror.Children(children)
         )
-        return mirror
     }
 }
 
@@ -109,7 +108,9 @@ extension Redacted: Sendable where T: Sendable {}
 
 @available(iOS 13, macCatalyst 13, macOS 10.15, tvOS 13, watchOS 6, visionOS 1, *)
 extension Redacted: Identifiable where T: Identifiable {
-    public var id: T.ID { wrappedValue.id }
+    public var id: T.ID {
+        wrappedValue.id
+    }
 }
 
 extension Redacted: ExpressibleByUnicodeScalarLiteral where T: ExpressibleByUnicodeScalarLiteral {
