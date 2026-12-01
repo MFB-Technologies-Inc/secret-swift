@@ -10,59 +10,59 @@ import Secret
 import XCTest
 
 final class RedactedDebugDescriptionTests: XCTestCase {
-    func testSinglePropertyStruct() throws {
+    func testSinglePropertyStruct() {
         let value = Redacted(SinglePropertyStruct())
         XCTAssertEqual(value.debugDescription, "SinglePropertyStruct: REDACTED")
     }
 
-    func testMultiPropertyStruct() throws {
+    func testMultiPropertyStruct() {
         let value = Redacted(MultiPropertyStruct())
         XCTAssertEqual(value.debugDescription, "MultiPropertyStruct: REDACTED")
     }
 
-    func testSinglePropertyClass() throws {
+    func testSinglePropertyClass() {
         let value = Redacted(SinglePropertyClass())
         XCTAssertEqual(value.debugDescription, "SinglePropertyClass: REDACTED")
     }
 
-    func testSinglePropertySubClass() throws {
+    func testSinglePropertySubClass() {
         let value = Redacted(SinglePropertySubClass())
         XCTAssertEqual(value.debugDescription, "SinglePropertySubClass: REDACTED")
     }
 
-    func testSinglePropertyFinalClass() throws {
+    func testSinglePropertyFinalClass() {
         let value = Redacted(SinglePropertyFinalClass())
         XCTAssertEqual(value.debugDescription, "SinglePropertyFinalClass: REDACTED")
     }
 
-    func testSingleCaseEnum() throws {
+    func testSingleCaseEnum() {
         let value = Redacted(SingleCaseEnum.secret)
         XCTAssertEqual(value.debugDescription, "SingleCaseEnum: REDACTED")
     }
 
-    func testMultiCaseEnum() throws {
+    func testMultiCaseEnum() {
         let value = Redacted(MultiCaseEnum.secretA)
         XCTAssertEqual(value.debugDescription, "MultiCaseEnum: REDACTED")
     }
 
-    func testSingleCaseAssociatedValueEnum() throws {
+    func testSingleCaseAssociatedValueEnum() {
         let value = Redacted(SingleCaseAssociatedValueEnum.secret("SECRET_VALUE"))
         XCTAssertEqual(value.debugDescription, "SingleCaseAssociatedValueEnum: REDACTED")
     }
 
-    func testMultiCaseAssociatedValueEnum() throws {
+    func testMultiCaseAssociatedValueEnum() {
         let value = Redacted(MultiCaseAssociatedValueEnum.secretA("SECRET_VALUE"))
         XCTAssertEqual(value.debugDescription, "MultiCaseAssociatedValueEnum: REDACTED")
     }
 
     @available(iOS 13, tvOS 13, macOS 10.15, watchOS 6, *)
-    func testSinglePropertyActor() throws {
+    func testSinglePropertyActor() {
         let value = Redacted(SinglePropertyActor())
         XCTAssertEqual(value.debugDescription, "SinglePropertyActor: REDACTED")
     }
 
     @available(iOS 13, tvOS 13, macOS 10.15, watchOS 6, *)
-    func testMultiPropertyActor() throws {
+    func testMultiPropertyActor() {
         let value = Redacted(MultiPropertyActor())
         XCTAssertEqual(value.debugDescription, "MultiPropertyActor: REDACTED")
     }
